@@ -91,18 +91,18 @@ Tracking issue #227. Built and tested headless; none of it has been confirmed on
 
 ## Feature brief P1 (Todos 60 to 69)
 
-From the clean-room feature brief, triaged on 2026-12-04 (`docs/TRIAGE-feature-brief.md`). The brief gives functional ideas only: each item is built from first principles under ADR 0001, with no other product's code, names, presets, thresholds, layouts or artwork, and importers use public or community format documentation only. Status comes from the triage's keyword probe; each worker checks what exists first. Verification debt (the triage's step 0) still comes first. P2 and P3 items have no Todo numbers yet. None of these is started, and none has an issue yet. Rechecked 2026-12-21: `om_engine::sync::SyncMode` already has `Beat` and `Bar`, unused outside `sync.rs` (Todo 60); no importer beyond iTunes and Rekordbox exists.
+From the clean-room feature brief, triaged on 2026-12-04 (`docs/TRIAGE-feature-brief.md`). The brief gives functional ideas only: each item is built from first principles under ADR 0001, with no other product's code, names, presets, thresholds, layouts or artwork, and importers use public or community format documentation only. Status comes from the triage's keyword probe; each worker checks what exists first. Verification debt (the triage's step 0) still comes first. P2 and P3 items have no Todo numbers yet. None of these is started; each has an issue in the openmixer `1.0` milestone (#312 to #321). Rechecked 2026-12-21: `om_engine::sync::SyncMode` already has `Beat` and `Bar`, unused outside `sync.rs` (Todo 60); no importer beyond iTunes and Rekordbox exists.
 
-- [ ] **Todo 60 (Wave 2, brief §5):** sync decision layer and modes: tempo-only versus beat, bar or phrase lock, keep-sync settings, half or double target tempo, leader choice. Builds on Todo 12. Phrase lock needs Todo 63. M
-- [ ] **Todo 61 (Wave 2, brief §5a):** continuous phase lock for followers, per-deck sync state and the auto-sync triggers. Needs Todo 60. Ableton Link is not part of it: it waits on a licence ADR. L
-- [ ] **Todo 62 (Wave 2, brief §7):** FX beat-phase lock: LFO and gate phase follow the beat grid (the Todo 11 follow-up). S
-- [ ] **Todo 63 (Wave 3, brief §3):** bar-aligned section boundaries, then a section classifier, on the Todo 18 segmenter. M
-- [ ] **Todo 64 (Wave 3, brief §3):** vocal-activity detection as an analyser. Needs separated vocals (the Todo 19 model). M
-- [ ] **Todo 65 (Wave 4, brief §9):** Traktor library importer on the `LibraryImporter` registry (Todo 22). Public or community format docs only. M
-- [ ] **Todo 66 (Wave 4, brief §9):** Serato crates and tags importer. Same rules. M
-- [ ] **Todo 67 (Wave 4, brief §9):** Engine library importer. Same rules. M
-- [ ] **Todo 68 (Wave 4, brief §9):** VirtualDJ database importer. Same rules. M
-- [ ] **Todo 69 (Wave 7, brief §2, §2a):** Automix gap list: compare the built planner, controller and queue (Todo 38) with the brief and split the gap into task briefs. Comes after the Automix by-ear check. M
+- [ ] **Todo 60 (Wave 2, brief §5):** sync decision layer and modes: tempo-only versus beat, bar or phrase lock, keep-sync settings, half or double target tempo, leader choice. Builds on Todo 12. Phrase lock needs Todo 63. (#312) M
+- [ ] **Todo 61 (Wave 2, brief §5a):** continuous phase lock for followers, per-deck sync state and the auto-sync triggers. Needs Todo 60. Ableton Link is not part of it: it waits on a licence ADR. (#313) L
+- [ ] **Todo 62 (Wave 2, brief §7):** FX beat-phase lock: LFO and gate phase follow the beat grid (the Todo 11 follow-up). (#314) S
+- [ ] **Todo 63 (Wave 3, brief §3):** bar-aligned section boundaries, then a section classifier, on the Todo 18 segmenter. (#315) M
+- [ ] **Todo 64 (Wave 3, brief §3):** vocal-activity detection as an analyser. Needs separated vocals (the Todo 19 model). (#316) M
+- [ ] **Todo 65 (Wave 4, brief §9):** Traktor library importer on the `LibraryImporter` registry (Todo 22). Public or community format docs only. (#317) M
+- [ ] **Todo 66 (Wave 4, brief §9):** Serato crates and tags importer. Same rules. (#318) M
+- [ ] **Todo 67 (Wave 4, brief §9):** Engine library importer. Same rules. (#319) M
+- [ ] **Todo 68 (Wave 4, brief §9):** VirtualDJ database importer. Same rules. (#320) M
+- [ ] **Todo 69 (Wave 7, brief §2, §2a):** Automix gap list: compare the built planner, controller and queue (Todo 38) with the brief and split the gap into task briefs. Comes after the Automix by-ear check. (#321) M
 
 ## Spikes (done)
 
@@ -331,7 +331,7 @@ Real-time stem separation beside the offline path. Decided by the owner on 2026-
 - [ ] **Todo 48:** Trademark check (#168)
 - [ ] **Todo 49:** Packaging (#169; installers come from `tools/package.sh` and `package.yml`, unreleased)
 - [ ] **Todo 50:** Documentation (#169)
-- [ ] **Todo 51:** v1.0.0 release (#170)
+- [ ] **Todo 51:** v1.0.0 release (#170). Scope (owner decision): the brief P1 items (Todos 60 to 69) are in the `1.0` milestone; Wave 8 moves to the `1.x` milestone
 
 ---
 

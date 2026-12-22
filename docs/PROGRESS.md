@@ -131,7 +131,7 @@ Before Wave 7, the Foundation (typed control surface, pulled engine snapshot, ty
 |------|----------|--------|
 | 7 | Stem-aware mixing, live (real-time) stems, Automix, stem transitions, 8-pad sampler | 🟡 (stem playback and `StemMixer` in the engine, S5; sampler engine and control surface, P1/P3, not heard; Automix planner, controller and queue at logic level, A1-A4, with the settings page and bar at view level (A5-A6); not heard on a real deck; live stems (Todos 52-59) T1 to T7 at logic level and wired into the app, measured with the real model (T8), not heard; the Tauri UI (Todo 71) checked on offscreen captures only; the Automix gap list against the feature brief (Todo 69) and the rest not started) |
 | 8 | Mix recording, broadcasting, DVS (timecode vinyl), video mixing | 🟡 (41 mix recording built, not heard, #148; broadcasting, DVS and video not started, #165 to #167) |
-| 9 | Legal audit, trademark check, packaging, docs, v1.0.0 | ⬜ (#168, #169, #170) |
+| 9 | Legal audit, trademark check, packaging, docs, v1.0.0 | ⬜ (#168, #169, #170; v1.0.0 scope: the brief P1 items, Todos 60 to 69, are in the `1.0` milestone and Wave 8 is in `1.x`) |
 
 ### Wave 8: mix recording (Todo 41, logic level)
 
