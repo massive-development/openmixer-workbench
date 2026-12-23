@@ -236,6 +236,10 @@ Built and tested headless; nothing here has been confirmed on a display, GPU, MI
 
 ## Not yet covered by tests
 
+### Connector for external bots (#261, built 2026-12-23)
+
+Opt-in local loopback HTTP server (`om-connector`, off by default): token auth, `/healthz`, `/state`, SSE `/events` (hello/deck/mix/broadcast/recording), `/audio.ogg` Ogg Opus master stream, `/video.mjpg` multipart PNG stream and `/video.png`, drop accounting, client cap. Own master tap in `om-engine` next to recorder/loudness/broadcast; `connector.enable` control id; prefs version 9; Settings → Connector page; reference Discord-bot consumer in `examples/discord-bot/`. Tested with loopback clients only; not yet tried with a real bot. OpenMixer hosts no bot; the operator owns licensing and service terms (`docs/features/connector.md`).
+
 GPUI paint and layout tests still missing. Each is covered at model level only (the logic behind the widget is tested in `om-ui`). A line is removed when its test lands.
 
 Headless GPUI tests work: `crates/om-ui-gpui/src/headless_tests.rs` uses `#[gpui::test]` with gpui's `test-support` feature (a dev-dependency of `om-ui-gpui` only; `cargo deny` is unaffected) and runs with no display. It renders the real `Shell` over a two-deck engine at 1280x800 and 900x600, reads each cell's laid-out bounds back through a debug selector (`app::cell_view`, a no-op in release builds), and checks: every cell renders at the layout's bounds, the key cells (decks, stage, mixer, both channel strips) are present, inside the window and do not overlap, a resize relayouts, and the knob, fader and meter painters plan non-empty geometry inside each rendered channel strip. Pixels are not compared. The items below are the paint behaviours this first set does not cover.
