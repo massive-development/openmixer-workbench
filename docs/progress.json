@@ -23,7 +23,8 @@
     ["9 Key-lock", "done"],
     ["12 Sync", "done"],
     ["11 FX rack", "done"],
-    ["13 Soak (10m)", "partial"]
+    ["13 Soak (10m)", "partial"],
+    ["60-62 Sync/FX lock", "todo"]
    ]
   },
   {
@@ -34,7 +35,8 @@
     ["16 Key", "done"],
     ["17 Waveform", "done"],
     ["18 Structure", "done"],
-    ["19 Stems", "partial"]
+    ["19 Stems", "partial"],
+    ["63-64 Sections/vocal", "todo"]
    ]
   },
   {
@@ -48,7 +50,8 @@
     ["24 Prep queue", "done"],
     ["20 Play history", "done"],
     ["20 Hotcue save-back", "done"],
-    ["21 Artwork", "done"]
+    ["21 Artwork", "done"],
+    ["65-68 Importers", "todo"]
    ]
   },
   {
@@ -79,7 +82,9 @@
     ["37 Stem DSP", "done"],
     ["38 Automix", "done"],
     ["39 Stem transitions", "done"],
-    ["40 Sampler", "partial"]
+    ["40 Sampler", "partial"],
+    ["52-59 Live stems", "partial"],
+    ["69 Automix gap", "todo"]
    ]
   },
   {
