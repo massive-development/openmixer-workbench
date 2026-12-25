@@ -2,7 +2,9 @@
 
 ## Overview
 
-OpenMixer DJ is a clean-room, legally original implementation of professional DJ software, written in Rust with GPUI for the UI. This document provides instructions for any AI agent to understand the codebase and continue development.
+OpenMixer DJ is a clean-room, legally original implementation of professional DJ software, written in Rust with a Tauri v2 and Svelte window (ADR 0009). This document provides instructions for any AI agent to understand the codebase and continue development.
+
+> Much of this file predates the removal of the GPUI window (2026-11-21). Where it disagrees with the code, [openmixer's AGENTS.md](https://github.com/massive-development/openmixer/blob/main/AGENTS.md) wins. Task status lives in [GitHub issues](https://github.com/massive-development/openmixer/issues); `TODO.md` maps Todo numbers to them.
 
 **Status:** see "Current State" below.
 
@@ -10,7 +12,7 @@ OpenMixer DJ is a clean-room, legally original implementation of professional DJ
 
 ```
 openmixer/
-├── .github/workflows/        # rust.yml (the Rust CI, every PR; weekly soak) and issue-heatmap.yml
+├── .github/workflows/        # rust.yml (the Rust CI), pre-release.yml (soaks, window smoke), package.yml, issue-heatmap.yml
 ├── crates/                   # Cargo workspace members (om-core ... om-stems, om-plugins, om-ui, openmixer)
 │   └── om-ui-gpui/           # GPUI window (the openmixer `gui` feature, on by default)
 ├── docs/
@@ -27,7 +29,7 @@ openmixer/
 ├── resources/                # Built-in theme JSON, generic controller maps, bundled fonts
 ├── spikes/                   # Throwaway spikes (gpui-window, cpal-out, stretch), each its own Cargo workspace
 ├── tests/tools/              # Unit tests for the Python tools
-├── tools/                    # check_docs_rust.py, progress_heatmap.py, issue_heatmap.py, screenshots.sh, export_htdemucs.py, htdemucs_reference.py, clap_leak_check.sh, graphify_rebuild.py
+├── tools/                    # check_docs_rust.py, issue_heatmap.py, screenshots.sh, export_htdemucs.py, htdemucs_reference.py, clap_leak_check.sh, graphify_rebuild.py
 ├── Cargo.toml                # Workspace manifest
 ├── Cargo.lock
 ├── rust-toolchain.toml       # Pinned toolchain
@@ -136,9 +138,9 @@ Rules: writers never write engine state directly; readers pull an `EngineSnapsho
 - Governance and legal: LICENSE, ADRs, CONTRIBUTING, clean-room doctrine
 - The crates and features in the status above, plus the headless UI gate
 - The GPUI window (the default `gui` feature)
-- Rust CI (`rust.yml`): fmt, clippy, test on Linux (`ubuntu-24.04`; macOS and Windows legs are not in the matrix), `cargo deny`, the `onnx` job, the progress heatmap check, the ASIO SDK guard and a weekly 10-minute soak; the GPUI crate is a workspace member, so the same jobs cover it, and a headless `--no-default-features` test of `openmixer` runs too
+- Rust CI (`rust.yml`): fmt, clippy, test on Linux (`ubuntu-24.04`; macOS and Windows legs are not in the matrix), `cargo deny`, the `onnx` job, the ASIO SDK guard and a weekly 10-minute soak; the GPUI crate is a workspace member, so the same jobs cover it, and a headless `--no-default-features` test of `openmixer` runs too
 
-**Known gaps:** see the list in `ROADMAP.md` (Known gaps) and the Before-Wave-7 list in `TODO.md`, which is the authoritative list.
+**Known gaps:** see the open GitHub issues.
 
 ## Architecture Decisions
 
@@ -177,12 +179,12 @@ Rules: writers never write engine state directly; readers pull an `EngineSnapsho
 All changes — including those by AI agents and maintainers — land through a pull request. Never merge a branch directly or push to `main`.
 
 1. Work on a feature branch (`wave2-mixer`, `docs/...`, `fix/...`) cut from `main`.
-2. Open a PR into `main` with `gh pr create --base main`. `rust.yml` (the Rust CI: fmt, clippy, test on Linux, `cargo deny`, the `onnx` job, the progress heatmap check and the ASIO SDK guard) runs on every pull request. The description must include:
+2. Open a PR into `main` with `gh pr create --base main`. `rust.yml` (the Rust CI: fmt, clippy, test on Linux, `cargo deny`, the `onnx` job and the ASIO SDK guard) runs on every pull request. The description must include:
    - **Summary:** what changed and why (link the Todo number from `TODO.md`).
    - **Changes:** key crates/modules added or modified.
    - **Testing:** commands run and results (`cargo test --workspace`, manual checks).
    - **Follow-ups / known gaps:** anything left undone.
-3. Update `TODO.md`, `docs/progress.json` (then run `python3 tools/progress_heatmap.py`) and `docs/PROGRESS.md` in the same PR when task status changes.
+3. Update the task's GitHub issue in the same change when its status changes (`Closes #N` or a comment). No status file is kept by hand.
 4. Docs match the repo before the PR opens: check `README.md` (status, screenshots, build notes), `docs/PROGRESS.md`, `TODO.md` and any doc the change touches against the current code, and fix stale claims in the same PR. Outdated docs send people to rebuild or fix what already exists or is in flight.
 5. Merge the PR (`gh pr merge --merge`) once the build and tests pass, so history stays traceable to a PR.
 6. Stack dependent work: when a PR builds on or touches the same files as an open PR, branch from that PR's branch and set `--base <that-branch>`. Keep the stack current by merging the parent branch into the child (merge commits, never force-push), so merging in order needs no rebase. After the parent merges, retarget the child with `gh pr edit --base main`. Use plain merge commits, not squash, so stacked history stays intact.
@@ -283,8 +285,7 @@ Users must always be able to modify OpenMixer with external plugins. Nothing may
 ## Progress Files (required)
 
 Every PR that completes or advances a task must update, in the same PR:
-- `TODO.md` (tick items), `docs/progress.json` (status), `docs/PROGRESS.md` (done/missing detail)
-- the heatmap: `python3 tools/progress_heatmap.py` (CI's `progress-check` job fails if `docs/progress-heatmap.svg` is stale)
+- the GitHub issue (close it, or comment with what is left)
 - screenshots: `tools/screenshots.sh` rebuilds the `openmixer` binary and regenerates `docs/screenshots/*.png` from the real window (X11, `--mock-device` only, temp library and preferences; every `import` passes `-silent`)
 
 ## CI Workflow Changes (required)
@@ -387,7 +388,7 @@ incremental = false
 
 ## Implementation Waves
 
-Waves 1–4 and 6 are verified headlessly on Linux; the Wave 5 UI is partial. Waves 7–9 are new work. Status by Todo is in `TODO.md`.
+Waves 1–4 and 6 are verified headlessly on Linux; the Wave 5 UI is partial. Waves 7–9 are new work. Status by Todo is in the GitHub issues linked from `TODO.md`.
 
 ### Wave 1: Foundation ✅ COMPLETE
 - Repository setup
@@ -492,7 +493,7 @@ pub use mixer::Mixer;
 
 ## Next Steps (Linux first)
 
-Next: the Before-Wave-7 list in `TODO.md`, then Wave 7. Windows (WASAPI) and macOS (CoreAudio) runtime targets come later.
+Next: the alpha gate (issue #128). Windows (WASAPI) and macOS (CoreAudio) runtime targets come later.
 
 ### Todo 7: Audio Device Layer
 
