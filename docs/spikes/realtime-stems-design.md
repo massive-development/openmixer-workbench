@@ -275,7 +275,7 @@ of 5 runs of one segment of the benchmark signal after a warm-up
   decks seeking together P95 1.21 s. Its separation quality is not measured or heard.
 - **Memory:** a running full-model session holds about 4.9 GB resident (0.24-0.46 GB after load,
   the rest on the first run), not the "hundreds of MB" guessed in 7.1. The half-segment session
-  holds about 2.0-2.3 GB. Measured breakdown (Todo 70, `PROGRESS.md` "Memory"): weights 160 MiB
+  holds about 2.0-2.3 GB. Measured breakdown (Todo 70, `live-stems-measurements.md` "Memory"): weights 160 MiB
   (0.46 GB loaded); at most 0.55 GB of intermediate tensors alive at once in the graph's order
   (the peak is the frequency self-attention, 220 MiB for its scores and 220 MiB for their softmax
   at 2,688 tokens and 8 heads), about 0.95 GB as ONNX Runtime executes it; the rest is the CPU
